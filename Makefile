@@ -1,14 +1,18 @@
 APP_ID     = com.github.mcandre.buttery
-BUILD_DIR  = .flatpak-builder
+BUILD_DIR  = _build
 REPO_DIR   = repo
 EXPORT_DIR = build
 
-.PHONY: all build install run clean lint validate
+.PHONY: all build install run clean lint validate repo
 
 all: build
 
 build:
 	flatpak-builder --force-clean --ccache --repo=$(REPO_DIR) $(BUILD_DIR) $(APP_ID).yaml
+
+# Generates and updates static flatpak repository metadata
+repo: build
+	flatpak build-update-repo $(REPO_DIR)
 
 install: build
 	flatpak-builder --user --install --force-clean $(BUILD_DIR) $(APP_ID).yaml
