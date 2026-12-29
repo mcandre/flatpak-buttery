@@ -36,6 +36,6 @@ modules:
       #   path: "com.github.mcandre.buttery.svg"
     build-commands:
       - "go build -v -o /app/bin/buttery ./cmd/buttery"
-      # - "install -Dm644 io.github.mcandre.buttery.desktop /app/share/applications/io.github.mcandre.buttery.desktop"
-      - "install -Dm644 io.github.mcandre.buttery.metainfo.xml /app/share/metainfo/io.github.mcandre.buttery.metainfo.xml"
-      # - "install -Dm644 io.github.mcandre.buttery.svg /app/share/icons/hicolor/scalable/apps/io.github.mcandre.buttery.svg"
+      # - "install -Dm644 com.github.mcandre.buttery.desktop /app/share/applications/com.github.mcandre.buttery.desktop"
+      - "install -Dm644 com.github.mcandre.buttery.metainfo.xml /app/share/metainfo/com.github.mcandre.buttery.metainfo.xml"
+      # - "install -Dm644 com.github.mcandre.buttery.svg /app/share/icons/hicolor/scalable/apps/com.github.mcandre.buttery.svg"
