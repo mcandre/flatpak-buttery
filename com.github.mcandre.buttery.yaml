@@ -1,0 +1,41 @@
+id: "com.github.mcandre.buttery"
+branch: "stable"
+runtime: "org.freedesktop.Platform"
+runtime-version: "26.08"
+sdk: "org.freedesktop.Sdk"
+sdk-extensions:
+  - "org.freedesktop.Sdk.Extension.golang"
+command: "buttery"
+finish-args:
+  # - "--socket=fallback-x11"
+  # - "--socket=wayland"
+  - "--share=ipc"
+  - "--share=network"
+  - "--filesystem=host"
+  - "--device=all"
+  # - "--talk-name=org.freedesktop.Notifications"
+build-options:
+  append-path: "/usr/lib/sdk/golang/bin"
+  env:
+    - "GOPATH=/run/build/buttery/gopath"
+    - "GOCACHE=/run/build/buttery/gocache"
+    - "GO111MODULE=on"
+    - "CGO_ENABLED=0"
+modules:
+  - name: "buttery"
+    buildsystem: "simple"
+    sources:
+      - type: "git"
+        url: "https://github.com/mcandre/buttery.git"
+        branch: "main"
+      # - type: "file"
+      #   path: "com.github.mcandre.buttery.desktop"
+      - type: "file"
+        path: "com.github.mcandre.buttery.metainfo.xml"
+      # - type: "file"
+      #   path: "com.github.mcandre.buttery.svg"
+    build-commands:
+      - "go build -v -o /app/bin/buttery ./cmd/buttery"
+      # - "install -Dm644 io.github.mcandre.buttery.desktop /app/share/applications/io.github.mcandre.buttery.desktop"
+      - "install -Dm644 io.github.mcandre.buttery.metainfo.xml /app/share/metainfo/io.github.mcandre.buttery.metainfo.xml"
+      # - "install -Dm644 io.github.mcandre.buttery.svg /app/share/icons/hicolor/scalable/apps/io.github.mcandre.buttery.svg"
