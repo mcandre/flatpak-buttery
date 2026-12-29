@@ -10,7 +10,6 @@ all: build
 build:
 	flatpak-builder --force-clean --ccache --repo=$(REPO_DIR) $(BUILD_DIR) $(APP_ID).yaml
 
-# Generates and updates static flatpak repository metadata
 repo: build
 	flatpak build-update-repo $(REPO_DIR)
 
