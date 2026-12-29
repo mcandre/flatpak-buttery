@@ -7,13 +7,7 @@ sdk-extensions:
   - "org.freedesktop.Sdk.Extension.golang"
 command: "buttery"
 finish-args:
-  # - "--socket=fallback-x11"
-  # - "--socket=wayland"
-  - "--share=ipc"
-  - "--share=network"
   - "--filesystem=host"
-  - "--device=all"
-  # - "--talk-name=org.freedesktop.Notifications"
 build-options:
   append-path: "/usr/lib/sdk/golang/bin"
   env:
@@ -28,14 +22,8 @@ modules:
       - type: "git"
         url: "https://github.com/mcandre/buttery.git"
         branch: "main"
-      # - type: "file"
-      #   path: "com.github.mcandre.buttery.desktop"
       - type: "file"
         path: "com.github.mcandre.buttery.metainfo.xml"
-      # - type: "file"
-      #   path: "com.github.mcandre.buttery.svg"
     build-commands:
       - "go build -v -o /app/bin/buttery ./cmd/buttery"
-      # - "install -Dm644 com.github.mcandre.buttery.desktop /app/share/applications/com.github.mcandre.buttery.desktop"
       - "install -Dm644 com.github.mcandre.buttery.metainfo.xml /app/share/metainfo/com.github.mcandre.buttery.metainfo.xml"
-      # - "install -Dm644 com.github.mcandre.buttery.svg /app/share/icons/hicolor/scalable/apps/com.github.mcandre.buttery.svg"
